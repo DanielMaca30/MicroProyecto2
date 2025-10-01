@@ -1,0 +1,9 @@
+# Ignorar carpetas de Vagrant y Terraform que se regeneran
+.vagrant/
+terraform-web/.terraform/
+terraform-web/terraform.tfstate*
+terraform-web/.terraform.lock.hcl
+
+# Archivos temporales
+*.log
+*.zip

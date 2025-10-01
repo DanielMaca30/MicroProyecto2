@@ -1,0 +1,19 @@
+# Vagrantfile (web-node, usado por Terraform via provider Vagrant)
+Vagrant.configure("2") do |config|
+  config.vm.define "web-node" do |wn|
+    wn.vm.box = "bento/ubuntu-22.04"
+    wn.vm.hostname = "web-node"
+
+    # IP privada para que el control-node (192.168.56.10) pueda acceder vía Ansible
+    wn.vm.network "private_network", ip: "192.168.56.20"
+
+    wn.vm.provider "virtualbox" do |vb|
+      # IMPORTANTE: cambia solo el nombre en VirtualBox para evitar choques
+      vb.name  = "web-node-mp2"
+      vb.memory = 1024
+      vb.cpus   = 1
+    end
+
+    # Sin provisioners: la configuración la hará Ansible desde control-node
+  end
+end
